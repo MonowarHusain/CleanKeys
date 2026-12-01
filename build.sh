@@ -16,12 +16,28 @@ mkdir -p "${MACOS_DIR}" "${RESOURCES_DIR}"
 
 cp "${ICON_PATH}" "${RESOURCES_DIR}/AppIcon.icns"
 
+ARCH_TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "${ARCH_TMP_DIR}"' EXIT
+
 swiftc "${SCRIPT_DIR}/main.swift" \
     -O \
-    -o "${BINARY_PATH}" \
+    -target arm64-apple-macosx13.0 \
+    -o "${ARCH_TMP_DIR}/${APP_NAME}-arm64" \
     -framework AppKit \
     -framework CoreGraphics \
     -framework ApplicationServices
+
+swiftc "${SCRIPT_DIR}/main.swift" \
+    -O \
+    -target x86_64-apple-macosx13.0 \
+    -o "${ARCH_TMP_DIR}/${APP_NAME}-x86_64" \
+    -framework AppKit \
+    -framework CoreGraphics \
+    -framework ApplicationServices
+
+lipo -create -output "${BINARY_PATH}" \
+    "${ARCH_TMP_DIR}/${APP_NAME}-arm64" \
+    "${ARCH_TMP_DIR}/${APP_NAME}-x86_64"
 
 cat > "${PLIST_PATH}" <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -47,7 +63,7 @@ cat > "${PLIST_PATH}" <<'EOF'
     <key>CFBundleVersion</key>
     <string>1</string>
     <key>LSMinimumSystemVersion</key>
-    <string>12.0</string>
+    <string>13.0</string>
     <key>LSUIElement</key>
     <true/>
 </dict>
@@ -58,4 +74,5 @@ plutil -lint "${PLIST_PATH}" >/dev/null
 codesign --force --deep --sign - "${BUNDLE_DIR}"
 codesign --verify --deep --strict "${BUNDLE_DIR}"
 
-echo "Built, verified, and signed ${BUNDLE_DIR} successfully."
+lipo -info "${BINARY_PATH}"
+echo "Built, verified, and signed Universal ${BUNDLE_DIR} successfully."

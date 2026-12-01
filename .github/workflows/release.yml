@@ -1,0 +1,38 @@
+name: Release CleanKeys
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build Universal macOS DMG & Publish Release
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Universal CleanKeys.app and package DMG
+        run: |
+          chmod +x build.sh scripts/package-dmg.sh
+          ./scripts/package-dmg.sh
+
+      - name: Verify Universal binary architectures
+        run: |
+          LIPO_OUT=$(lipo -info CleanKeys.app/Contents/MacOS/CleanKeys)
+          echo "$LIPO_OUT"
+          echo "$LIPO_OUT" | grep -q "arm64"
+          echo "$LIPO_OUT" | grep -q "x86_64"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/CleanKeys-Universal.dmg
+            dist/CleanKeys-Universal.dmg.sha256

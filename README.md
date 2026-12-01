@@ -2,11 +2,11 @@
 
 # CleanKeys
 
-[![macOS 12.0+](https://img.shields.io/badge/macOS-12.0%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/)
+[![macOS 13.0+](https://img.shields.io/badge/macOS-13.0%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/)
 [![Swift](https://img.shields.io/badge/Swift-5%2B-F05138?logo=swift&logoColor=white)](https://swift.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A lightweight, single-file native macOS menu bar utility that temporarily freezes keyboard input so you can clean your keyboard without triggering stray keystrokes or shortcuts.
+A lightweight, single-file native macOS menu bar utility that temporarily freezes keyboard input so you can clean your keyboard without triggering stray keystrokes or shortcuts. Works on all Macs (Apple Silicon M1–M5 & Intel).
 
 **Website:** https://monowarhusain.github.io/CleanKeys/
 
@@ -51,7 +51,7 @@ Accessibility apps can inspect system-wide input, so CleanKeys is built to be sm
 
 ## Installation & Build from Source
 
-Requires macOS 12.0+ and Xcode Command Line Tools (`xcode-select --install`).
+Requires macOS 13.0+ (Universal `arm64` + `x86_64`) and Xcode Command Line Tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/MonowarHusain/CleanKeys.git
