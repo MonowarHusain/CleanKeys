@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_NAME="CleanKeys"
-BUNDLE_DIR="${APP_NAME}.app"
+BUNDLE_DIR="${SCRIPT_DIR}/${APP_NAME}.app"
 CONTENTS_DIR="${BUNDLE_DIR}/Contents"
 MACOS_DIR="${CONTENTS_DIR}/MacOS"
 BINARY_PATH="${MACOS_DIR}/${APP_NAME}"
@@ -11,7 +12,8 @@ PLIST_PATH="${CONTENTS_DIR}/Info.plist"
 rm -rf "${BUNDLE_DIR}"
 mkdir -p "${MACOS_DIR}"
 
-swiftc main.swift \
+swiftc "${SCRIPT_DIR}/main.swift" \
+    -O \
     -o "${BINARY_PATH}" \
     -framework AppKit \
     -framework CoreGraphics \
@@ -46,6 +48,8 @@ cat > "${PLIST_PATH}" <<'EOF'
 </plist>
 EOF
 
+plutil -lint "${PLIST_PATH}" >/dev/null
 codesign --force --deep --sign - "${BUNDLE_DIR}"
+codesign --verify --deep --strict "${BUNDLE_DIR}"
 
-echo "Built and signed ${BUNDLE_DIR} successfully."
+echo "Built, verified, and signed ${BUNDLE_DIR} successfully."
