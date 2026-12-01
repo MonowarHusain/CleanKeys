@@ -15,6 +15,10 @@ Icon?
 *.swiftmodule
 dist/
 
+# Website build deps
+website/node_modules/
+website/.vite/
+
 # Swift Package Manager & Xcode
 .build/
 .swiftpm/
