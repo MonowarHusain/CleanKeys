@@ -10,16 +10,37 @@ final class CleanKeysController: NSObject, NSApplicationDelegate {
 
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
+    private var signalSources: [DispatchSourceSignal] = []
     private(set) var isLocked = false
+
+    deinit {
+        unlockKeyboard()
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        installSignalHandlers()
         setupMenuBar()
         _ = checkAccessibilityPermission(prompt: true)
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         unlockKeyboard()
+    }
+
+    /// Ensures the event tap is cleanly disabled and torn down if the process
+    /// receives a termination signal (e.g., SIGINT, SIGTERM, SIGHUP).
+    private func installSignalHandlers() {
+        for sig in [SIGINT, SIGTERM, SIGHUP] {
+            signal(sig, SIG_IGN)
+            let source = DispatchSource.makeSignalSource(signal: sig, queue: .main)
+            source.setEventHandler { [weak self] in
+                self?.unlockKeyboard()
+                NSApp.terminate(nil)
+            }
+            source.resume()
+            signalSources.append(source)
+        }
     }
 
     // MARK: - Menu Bar
@@ -107,6 +128,9 @@ final class CleanKeysController: NSObject, NSApplicationDelegate {
 
         let selfPtr = Unmanaged.passUnretained(self).toOpaque()
 
+        // Only intercept keyboard and system-defined media/brightness events.
+        // We use .headInsertEventTap + .defaultTap (active filter) so we can drop
+        // events before any foreground application receives them.
         guard let tap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
             place: .headInsertEventTap,
@@ -119,6 +143,8 @@ final class CleanKeysController: NSObject, NSApplicationDelegate {
 
                 let controller = Unmanaged<CleanKeysController>.fromOpaque(userInfo).takeUnretainedValue()
 
+                // macOS may temporarily disable an event tap if the system detects a timeout
+                // or user interruption; re-enable it only while the keyboard is intentionally locked.
                 if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
                     if controller.isLocked, let tap = controller.eventTap {
                         CGEvent.tapEnable(tap: tap, enable: true)
@@ -126,6 +152,9 @@ final class CleanKeysController: NSObject, NSApplicationDelegate {
                     return Unmanaged.passUnretained(event)
                 }
 
+                // Returning `nil` from a CGEventTap callback tells CoreGraphics to discard
+                // the event completely before delivery to any app. Key codes, characters,
+                // and modifier states are never inspected, stored, or logged.
                 if type == .keyDown || type == .keyUp || type == .flagsChanged || type.rawValue == 14 {
                     return nil
                 }
