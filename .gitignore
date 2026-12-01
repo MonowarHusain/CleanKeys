@@ -13,6 +13,7 @@ Icon?
 *.dSYM/
 *.o
 *.swiftmodule
+dist/
 
 # Swift Package Manager & Xcode
 .build/
