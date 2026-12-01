@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanKeys — Clean your Mac keyboard without typing gibberish</title>
+  <meta name="description" content="A free, lightweight Mac menu bar app that temporarily freezes your keyboard so you can wipe away dust—without closing tabs or sending accidental messages." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="CleanKeys home">
+        <img src="assets/AppIcon.png" alt="" class="brand-icon" width="28" height="28" />
+        <span class="brand-name">CleanKeys</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#setup">Setup Guide</a>
+        <a href="https://github.com/MonowarHusain/CleanKeys" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <img
+          src="assets/AppIcon.png"
+          alt="CleanKeys app icon"
+          class="hero-icon"
+          width="112"
+          height="112"
+        />
+        <h1>Clean your Mac keyboard without typing gibberish.</h1>
+        <p class="hero-subtitle">
+          A free, lightweight Mac utility that temporarily freezes your keyboard so you can wipe away dust—without closing tabs, sending accidental messages, or messing up your work.
+        </p>
+        <div class="hero-actions">
+          <a
+            href="https://github.com/MonowarHusain/CleanKeys/releases"
+            class="btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download for macOS
+          </a>
+          <a
+            href="https://github.com/MonowarHusain/CleanKeys"
+            class="btn-secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read the Source Code
+          </a>
+        </div>
+        <p class="trust-strip">
+          100% Free &bull; Works Completely Offline &bull; Zero Data Collected &bull; Open Source
+        </p>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>How It Works</h2>
+          <p>Three simple steps—no settings to configure and no extra clutter.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card step-card">
+            <span class="step-badge" aria-hidden="true">1</span>
+            <h3>Click to Lock</h3>
+            <p>Click the CleanKeys icon in your top menu bar and press <strong>Lock Keyboard</strong>.</p>
+          </article>
+          <article class="card step-card">
+            <span class="step-badge" aria-hidden="true">2</span>
+            <h3>Wipe Safely</h3>
+            <p>Clean your keys with a cloth or brush. Your trackpad stays active so you are always in control.</p>
+          </article>
+          <article class="card step-card">
+            <span class="step-badge" aria-hidden="true">3</span>
+            <h3>Click to Unlock</h3>
+            <p>Click <strong>Unlock Keyboard</strong> in the menu bar or on the floating screen button when you're done, and your keyboard works instantly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Privacy Promise</h2>
+          <p>Built for trust from the first line of code.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3>Works 100% Offline</h3>
+            <p>CleanKeys never connects to the internet. There are no accounts, no analytics, and no tracking.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <h3>Never Reads What You Type</h3>
+            <p>When locked, CleanKeys doesn't record or inspect your keystrokes—it simply tells macOS to ignore them until you unlock.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <h3>Open for Anyone to Verify</h3>
+            <p>
+              Every line of code is public on GitHub. You don't have to take our word for it—any developer can inspect the code in 2 minutes.
+            </p>
+            <p class="card-links">
+              <a href="https://github.com/MonowarHusain/CleanKeys/blob/main/main.swift#L123-L168" target="_blank" rel="noopener noreferrer">Inspect keyboard filter code</a>
+              <span aria-hidden="true">&middot;</span>
+              <a href="https://github.com/MonowarHusain/CleanKeys/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Read SECURITY.md</a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup" class="section">
+      <div class="container container-narrow">
+        <div class="callout">
+          <div class="callout-header">
+            <span class="callout-kicker">One-Time Setup</span>
+            <h2>Why Does My Mac Ask for “Accessibility” Permission?</h2>
+          </div>
+          <p class="callout-lead">
+            Apple protects your Mac by blocking apps from controlling your keyboard unless you say it's okay. Because CleanKeys needs to pause your keys while you wipe them, macOS will ask you to allow <strong>Accessibility</strong> access once during setup.
+          </p>
+          <ol class="checklist">
+            <li>
+              <span class="check-num">1</span>
+              <span>Open <strong>System Settings</strong> &rarr; <strong>Privacy &amp; Security</strong> &rarr; <strong>Accessibility</strong>.</span>
+            </li>
+            <li>
+              <span class="check-num">2</span>
+              <span>Turn the switch <strong>ON</strong> next to <strong>CleanKeys</strong>.</span>
+            </li>
+            <li>
+              <span class="check-num">3</span>
+              <span>You're all set—CleanKeys only uses this permission while you actively lock your keyboard.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-alt">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <h2>Honest FAQ</h2>
+          <p>Plain answers about how CleanKeys behaves on your Mac.</p>
+        </div>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>Does it lock the Power / Touch ID button?</h3>
+            <p>No. Apple does not allow any app to disable the physical Power/Touch ID button, so just avoid pressing that top-right key while wiping.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Can I get permanently locked out?</h3>
+            <p>No. Your mouse and trackpad keep working so you can always click Unlock (either on the floating screen button or in the top menu bar), and quitting the app immediately restores your keyboard.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Is it really free?</h3>
+            <p>Yes, free forever and open source under the MIT License.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-meta">Built by Monowar Husain &bull; MIT License</p>
+      <div class="footer-links">
+        <a href="https://github.com/MonowarHusain/CleanKeys" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        <a href="https://github.com/MonowarHusain/CleanKeys/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>
+        <a href="https://github.com/MonowarHusain/CleanKeys/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
