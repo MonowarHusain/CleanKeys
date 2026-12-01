@@ -1,101 +1,125 @@
-<img src="assets/AppIcon.png" width="128" alt="CleanKeys Icon" />
+<div align="center">
+  <img src="assets/AppIcon.png" width="120" height="120" alt="CleanKeys App Icon" />
+  <h1>CleanKeys</h1>
+  <p><strong>Freeze your Mac keyboard. Wipe away the dust.</strong></p>
+  <p>A free, 100% offline macOS menu bar utility that temporarily locks your keys so you can clean your MacBook without closing tabs, triggering shortcuts, or typing gibberish.</p>
 
-# CleanKeys
+  <p>
+    <a href="https://github.com/MonowarHusain/CleanKeys/releases/latest">
+      <img src="https://img.shields.io/github/v/release/MonowarHusain/CleanKeys?style=flat-square&label=Download&color=007AFF" alt="Latest Release" />
+    </a>
+    <img src="https://img.shields.io/badge/macOS-13%2B-black?style=flat-square&logo=apple" alt="macOS 13+" />
+    <img src="https://img.shields.io/badge/Architecture-Apple%20Silicon%20%26%20Intel-34C759?style=flat-square" alt="Universal Binary" />
+    <a href="LICENSE">
+      <img src="https://img.shields.io/badge/License-MIT-gray?style=flat-square" alt="MIT License" />
+    </a>
+  </p>
 
-[![macOS 13.0+](https://img.shields.io/badge/macOS-13.0%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/)
-[![Swift](https://img.shields.io/badge/Swift-5%2B-F05138?logo=swift&logoColor=white)](https://swift.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
-A lightweight, single-file native macOS menu bar utility that temporarily freezes keyboard input so you can clean your keyboard without triggering stray keystrokes or shortcuts. Works on all Macs (Apple Silicon M1–M5 & Intel).
-
-**Website:** https://monowarhusain.github.io/CleanKeys/
+  <p>
+    <a href="https://monowarhusain.github.io/CleanKeys/"><strong>Live Website & Interactive Demo</strong></a> ·
+    <a href="https://github.com/MonowarHusain/CleanKeys/releases/latest"><strong>Download .dmg</strong></a> ·
+    <a href="SECURITY.md"><strong>Security Guarantee</strong></a> ·
+    <a href="https://github.com/MonowarHusain/CleanKeys/issues"><strong>Report a Bug</strong></a>
+  </p>
+</div>
 
 ---
 
 ## Why CleanKeys?
 
-Wiping down a MacBook or external keyboard while your Mac is awake triggers random typing, window switches, brightness changes, and accidental shortcuts. CleanKeys intercepts and drops keyboard input at the session level while leaving your trackpad and mouse active so you can unlock at any time.
+Wiping a MacBook keyboard while it's awake usually ends with random shortcuts, muted audio, or half-typed messages sent to coworkers. **CleanKeys** sits quietly in your menu bar and drops every keystroke with a single click—while keeping your trackpad active so you are always in control.
 
-### What It Locks
-- Standard key presses (`keyDown`, `keyUp`)
-- Modifier keys (`flagsChanged`: Command, Option, Control, Shift, Caps Lock)
-- System-defined media, volume, and brightness keys (`NX_SYSDEFINED`, event type `14`)
+* **Menu Bar Native:** Lives in your top bar and stays out of your Dock.
+* **Unmistakable Lock State:** Turns **red** with a `LOCKED` indicator in the menu bar and displays a floating **Unlock Keyboard** card so you never wonder why keys stopped responding.
+* **Trackpad Stays Active:** Your mouse and trackpad continue working normally—you can never accidentally lock yourself out.
+* **Universal Binary:** One single `.dmg` runs natively on both **Apple Silicon (M1–M5)** and **Intel** Macs.
+* **Zero Bloat:** Pure native Swift. Drag to Trash to uninstall completely with no leftover background daemons.
 
-### macOS Hardware Limitation
-CleanKeys operates as a standard user-space macOS application. By design in macOS, **the physical Power / Touch ID button** is handled directly by the hardware/kernel below the session event stream and cannot be intercepted or blocked by any user-space app. Avoid pressing down firmly on the Touch ID / Power key while cleaning.
+---
+
+## Installation
+
+### 1. Download
+Download the latest **`CleanKeys-Universal.dmg`** from the [Releases page](https://github.com/MonowarHusain/CleanKeys/releases/latest), open it, and drag **CleanKeys** into your **Applications** folder.
+
+### 2. First-Time Open (Apple Gatekeeper)
+Because CleanKeys is free, open-source, and distributed independently outside the Mac App Store, macOS will ask you to confirm the first time you open it:
+1. Open **CleanKeys** from Applications, then click **Done** on the Apple pop-up.
+2. Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
+3. Confirm with your Mac password or Touch ID once.
+
+### 3. Grant Accessibility Access (One-Time Setup)
+macOS requires explicit permission before any app can pause keyboard input:
+1. Open **System Settings → Privacy & Security → Accessibility**.
+2. Toggle **CleanKeys** **ON**.
+3. Click the CleanKeys icon in your menu bar and hit **Lock Keyboard**.
+
+<details>
+<summary><strong>Updating from an older version?</strong></summary>
+
+When a macOS app is updated or rebuilt, macOS may require refreshing its Accessibility entry. If locking stops working after an update:
+1. Quit CleanKeys.
+2. Go to **System Settings → Privacy & Security → Accessibility**.
+3. Select **CleanKeys** and click the **`–`** button to remove the old entry.
+4. Click **`+`**, re-add `/Applications/CleanKeys.app`, and toggle it **ON**.
+
+</details>
 
 ---
 
 ## Privacy & Security First
 
-Accessibility apps can inspect system-wide input, so CleanKeys is built to be small enough to read in full before running:
+Apps that request **Accessibility** permission deserve strict scrutiny. CleanKeys is built to be verified in under two minutes:
 
-- **100% Offline:** Uses only `AppKit`, `ApplicationServices`, and `CoreGraphics`. Zero network frameworks, zero analytics, zero telemetry.
-- **Zero Keylogging:** CleanKeys never reads, stores, or logs key codes, characters, or active applications.
-- **Direct Source Audit:** The entire event-filtering logic lives in [`main.swift` (lines 123–168)](main.swift#L123-L168), where the `CGEventTap` callback checks only the event type and returns `nil` to drop it.
-- **Full Transparency:** See [SECURITY.md](SECURITY.md) for verification commands (`otool -L`) and teardown details.
+| Guarantee | Details |
+| :--- | :--- |
+| **100% Offline** | Zero network calls, zero analytics, zero telemetry, zero update pings. |
+| **Zero Keystroke Logging** | CleanKeys never inspects, records, prints, or stores what you type. |
+| **Fail-Safe Teardown** | Quitting the app—or any unexpected exit—immediately destroys the event tap and restores your keyboard. |
+| **Verifiable Releases** | Every GitHub Release is built automatically by GitHub Actions and ships with a `.sha256` checksum. |
+
+### How It Works Under the Hood
+When locked, CleanKeys registers a local macOS Quartz Event Tap (`CGEventTap`) that intercepts `keyDown`, `keyUp`, `flagsChanged`, and media/brightness key events (`NX_SYSDEFINED`) and immediately returns `nil`—telling macOS to discard the event before it reaches any application.
+
+* **Audit the exact event tap code:** [`main.swift`](main.swift)
+* **Read our full security policy:** [`SECURITY.md`](SECURITY.md)
+
+### Verify Your Download (Optional)
+```bash
+shasum -a 256 -c CleanKeys-Universal.dmg.sha256
+```
 
 ---
 
-## Features
+## Honest Limitations
 
-- **Menu Bar Only (`LSUIElement`):** Lives in the macOS menu bar (`NSStatusBar`) with no Dock icon.
-- **Clear Lock State:** Displays a `keyboard` SF Symbol icon when unlocked and switches to `lock.fill` with a `Locked` label when active.
-- **Trackpad-Friendly Unlock:** Locking displays a small, draggable, always-on-top floating window (`NSPanel`) across all Spaces and full-screen apps with a large **Unlock Keyboard** button.
-- **Simple Controls:** Menu actions for **Lock Keyboard**, **Unlock Keyboard**, and **Quit**.
-- **Accessibility Check:** Prompts via `AXIsProcessTrustedWithOptions` on launch or lock and provides a direct button to open Accessibility settings if permission has not been granted.
-- **Fail-Safe Teardown:** Automatically disables and invalidates the event tap on unlock, app quit, `deinit`, and termination signals (`SIGINT`, `SIGTERM`, `SIGHUP`).
-- **No Xcode Project Needed:** Single-file Swift source compiled directly with `swiftc`.
+* **Power / Touch ID Button:** Apple does not allow user-space macOS applications to intercept or disable the physical Power / Touch ID key. Avoid pressing the top-right key while wiping your keyboard.
 
 ---
 
-## Installation & Build from Source
+## Build from Source
 
-Requires macOS 13.0+ (Universal `arm64` + `x86_64`) and Xcode Command Line Tools (`xcode-select --install`).
+Want to inspect and compile CleanKeys yourself?
 
 ```bash
 git clone https://github.com/MonowarHusain/CleanKeys.git
 cd CleanKeys
+
+# Build the Universal .app bundle (Apple Silicon + Intel)
 ./build.sh
-open CleanKeys.app
+
+# Optional: Package a distributable Universal .dmg + SHA-256 checksum
+./scripts/package-dmg.sh
 ```
 
-`./build.sh` compiles `main.swift` with release optimization (`-O`), generates `CleanKeys.app/Contents/Info.plist` (`com.imono.cleankeys`, `LSUIElement = true`), verifies the plist and bundle signature, and ad-hoc signs `CleanKeys.app` so macOS remembers your Accessibility grant across launches.
-
-To install it in your Applications folder:
-
-```bash
-cp -R CleanKeys.app /Applications/
-open /Applications/CleanKeys.app
-```
+**Requirements:** macOS 13+ with Xcode Command Line Tools (`xcode-select --install`).
 
 ---
 
-## Granting Permissions
+## Contributing & License
 
-macOS requires **Accessibility** access to filter keyboard events across apps:
+Bug reports, UX improvements, and pull requests are welcome—see [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
 
-1. Launch **CleanKeys** (or click **Lock Keyboard** from the menu bar icon).
-2. When prompted, open **System Settings → Privacy & Security → Accessibility**.
-3. Enable the toggle next to **CleanKeys** (if CleanKeys is not listed, click `+` and select `CleanKeys.app`).
-4. Click **Lock Keyboard** from the menu bar to start cleaning.
+CleanKeys is open-source software licensed under the [MIT License](LICENSE).
 
-> **Note:** If you rebuild `CleanKeys.app` with `./build.sh`, the ad-hoc signature changes. If macOS stops honoring the previous grant, toggle CleanKeys off and back on (or remove and re-add it) in **System Settings → Privacy & Security → Accessibility**.
-
----
-
-## Architecture
-
-CleanKeys consists of a single controller (`CleanKeysController` in [`main.swift`](main.swift)):
-
-1. **Menu Bar & Lifecycle:** Configures `NSApplication` as an `.accessory` app, installs `DispatchSource` handlers for `SIGINT`/`SIGTERM`/`SIGHUP`, and builds the `NSStatusItem` menu.
-2. **Event Filtering (`CGEventTap`):** When locked, `CGEvent.tapCreate` installs an active filter (`.cgSessionEventTap`, `.headInsertEventTap`, `.defaultTap`) matching only `keyDown`, `keyUp`, `flagsChanged`, and event type `14`. The callback returns `nil` for those event types so CoreGraphics discards them before delivery to any app, while mouse and trackpad events pass through unaffected.
-3. **Timeout Recovery & Teardown:** If macOS disables the tap due to `.tapDisabledByTimeout` or `.tapDisabledByUserInput`, the callback re-enables it only while `isLocked` is `true`. Unlocking or exiting calls `CGEvent.tapEnable(..., enable: false)`, `CFMachPortInvalidate`, and removes the `CFRunLoopSource`.
-
----
-
-## License & Author
-
-Released under the [MIT License](LICENSE).
-
-Authored by **Monowar Husain**.
+Built by [Monowar Husain](https://github.com/MonowarHusain).
