@@ -1,3 +1,5 @@
+<img src="assets/AppIcon.png" width="128" alt="CleanKeys Icon" />
+
 # CleanKeys
 
 [![macOS 12.0+](https://img.shields.io/badge/macOS-12.0%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/)

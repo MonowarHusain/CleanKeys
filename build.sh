@@ -6,11 +6,15 @@ APP_NAME="CleanKeys"
 BUNDLE_DIR="${SCRIPT_DIR}/${APP_NAME}.app"
 CONTENTS_DIR="${BUNDLE_DIR}/Contents"
 MACOS_DIR="${CONTENTS_DIR}/MacOS"
+RESOURCES_DIR="${CONTENTS_DIR}/Resources"
 BINARY_PATH="${MACOS_DIR}/${APP_NAME}"
 PLIST_PATH="${CONTENTS_DIR}/Info.plist"
+ICON_PATH="${SCRIPT_DIR}/assets/AppIcon.icns"
 
 rm -rf "${BUNDLE_DIR}"
-mkdir -p "${MACOS_DIR}"
+mkdir -p "${MACOS_DIR}" "${RESOURCES_DIR}"
+
+cp "${ICON_PATH}" "${RESOURCES_DIR}/AppIcon.icns"
 
 swiftc "${SCRIPT_DIR}/main.swift" \
     -O \
@@ -28,6 +32,8 @@ cat > "${PLIST_PATH}" <<'EOF'
     <string>en</string>
     <key>CFBundleExecutable</key>
     <string>CleanKeys</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>com.imono.cleankeys</string>
     <key>CFBundleInfoDictionaryVersion</key>
