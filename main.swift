@@ -4,6 +4,7 @@ import CoreGraphics
 
 final class CleanKeysController: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
+    private var statusMenuItem: NSMenuItem!
     private var lockMenuItem: NSMenuItem!
     private var unlockMenuItem: NSMenuItem!
     private var floatingWindow: NSPanel?
@@ -51,6 +52,9 @@ final class CleanKeysController: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
         menu.autoenablesItems = false
 
+        statusMenuItem = NSMenuItem(title: "Keyboard Ready", action: nil, keyEquivalent: "")
+        statusMenuItem.isEnabled = false
+
         lockMenuItem = NSMenuItem(title: "Lock Keyboard", action: #selector(lockAction), keyEquivalent: "")
         lockMenuItem.target = self
 
@@ -60,6 +64,8 @@ final class CleanKeysController: NSObject, NSApplicationDelegate {
         let quitItem = NSMenuItem(title: "Quit", action: #selector(quitAction), keyEquivalent: "")
         quitItem.target = self
 
+        menu.addItem(statusMenuItem)
+        menu.addItem(NSMenuItem.separator())
         menu.addItem(lockMenuItem)
         menu.addItem(unlockMenuItem)
         menu.addItem(NSMenuItem.separator())
@@ -72,16 +78,78 @@ final class CleanKeysController: NSObject, NSApplicationDelegate {
     private func updateUI() {
         if let button = statusItem.button {
             if isLocked {
-                button.image = NSImage(systemSymbolName: "lock.fill", accessibilityDescription: "Keyboard Locked")
+                let config = NSImage.SymbolConfiguration(paletteColors: [.systemRed])
+                let lockedImage = NSImage(systemSymbolName: "lock.fill", accessibilityDescription: "Keyboard Locked")?
+                    .withSymbolConfiguration(config)
+                lockedImage?.isTemplate = false
+
+                button.image = lockedImage
+                button.contentTintColor = .systemRed
                 button.imagePosition = .imageLeading
-                button.title = " Locked"
-                button.toolTip = "CleanKeys — Keyboard Locked"
+                button.attributedTitle = NSAttributedString(
+                    string: " LOCKED",
+                    attributes: [
+                        .foregroundColor: NSColor.systemRed,
+                        .font: NSFont.systemFont(ofSize: 12, weight: .bold)
+                    ]
+                )
+                button.toolTip = "CleanKeys — Keyboard Locked (Click to Unlock)"
             } else {
-                button.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: "CleanKeys")
+                let unlockedImage = NSImage(systemSymbolName: "keyboard", accessibilityDescription: "CleanKeys")
+                unlockedImage?.isTemplate = true
+
+                button.image = unlockedImage
+                button.contentTintColor = nil
                 button.imagePosition = .imageOnly
+                button.attributedTitle = NSAttributedString(string: "")
                 button.title = ""
                 button.toolTip = "CleanKeys — Keyboard Unlocked"
             }
+        }
+
+        updateMenuItems()
+    }
+
+    private func updateMenuItems() {
+        guard let menu = statusItem.menu else { return }
+
+        if isLocked {
+            let dotConfig = NSImage.SymbolConfiguration(paletteColors: [.systemRed])
+            let dotImage = NSImage(systemSymbolName: "circle.fill", accessibilityDescription: "Locked")?
+                .withSymbolConfiguration(dotConfig)
+            dotImage?.isTemplate = false
+
+            statusMenuItem.image = dotImage
+            statusMenuItem.attributedTitle = NSAttributedString(
+                string: "Keyboard Locked",
+                attributes: [
+                    .foregroundColor: NSColor.systemRed,
+                    .font: NSFont.systemFont(ofSize: 13, weight: .semibold)
+                ]
+            )
+        } else {
+            let icon = NSImage(systemSymbolName: "keyboard", accessibilityDescription: "Unlocked")
+            icon?.isTemplate = true
+
+            statusMenuItem.image = icon
+            statusMenuItem.attributedTitle = NSAttributedString(
+                string: "Keyboard Unlocked",
+                attributes: [
+                    .foregroundColor: NSColor.secondaryLabelColor,
+                    .font: NSFont.systemFont(ofSize: 13, weight: .medium)
+                ]
+            )
+        }
+
+        // Put Unlock Keyboard right below the status header when locked so it's unmistakable.
+        menu.removeItem(lockMenuItem)
+        menu.removeItem(unlockMenuItem)
+        if isLocked {
+            menu.insertItem(unlockMenuItem, at: 2)
+            menu.insertItem(lockMenuItem, at: 3)
+        } else {
+            menu.insertItem(lockMenuItem, at: 2)
+            menu.insertItem(unlockMenuItem, at: 3)
         }
 
         lockMenuItem.isEnabled = !isLocked
@@ -200,8 +268,9 @@ final class CleanKeysController: NSObject, NSApplicationDelegate {
 
     private func showFloatingUnlockWindow() {
         if floatingWindow == nil {
+            let panelSize = NSSize(width: 360, height: 176)
             let panel = NSPanel(
-                contentRect: NSRect(x: 0, y: 0, width: 300, height: 150),
+                contentRect: NSRect(origin: .zero, size: panelSize),
                 styleMask: [.titled, .nonactivatingPanel, .fullSizeContentView],
                 backing: .buffered,
                 defer: false
@@ -214,56 +283,86 @@ final class CleanKeysController: NSObject, NSApplicationDelegate {
             panel.isMovableByWindowBackground = true
             panel.isReleasedWhenClosed = false
             panel.hidesOnDeactivate = false
+            panel.hasShadow = true
             panel.backgroundColor = .clear
             panel.isOpaque = false
 
-            let visualEffect = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: 300, height: 150))
-            visualEffect.material = .hudWindow
-            visualEffect.blendingMode = .behindWindow
-            visualEffect.state = .active
-            visualEffect.wantsLayer = true
-            visualEffect.layer?.cornerRadius = 16
-            visualEffect.layer?.masksToBounds = true
+            let cardView = NSVisualEffectView(frame: NSRect(origin: .zero, size: panelSize))
+            cardView.material = .popover
+            cardView.blendingMode = .behindWindow
+            cardView.state = .active
+            cardView.wantsLayer = true
+            cardView.layer?.cornerRadius = 16
+            cardView.layer?.masksToBounds = true
+            cardView.layer?.borderWidth = 1
+            cardView.layer?.borderColor = NSColor.separatorColor.cgColor
 
             let stack = NSStackView()
             stack.orientation = .vertical
             stack.alignment = .centerX
-            stack.spacing = 12
+            stack.spacing = 10
             stack.translatesAutoresizingMaskIntoConstraints = false
+
+            let dot = NSView()
+            dot.wantsLayer = true
+            dot.layer?.backgroundColor = NSColor.systemRed.cgColor
+            dot.layer?.cornerRadius = 5
+            dot.translatesAutoresizingMaskIntoConstraints = false
+            NSLayoutConstraint.activate([
+                dot.widthAnchor.constraint(equalToConstant: 10),
+                dot.heightAnchor.constraint(equalToConstant: 10),
+            ])
 
             let titleLabel = NSTextField(labelWithString: "Keyboard Locked")
             titleLabel.font = NSFont.systemFont(ofSize: 17, weight: .semibold)
             titleLabel.textColor = .labelColor
 
-            let subtitleLabel = NSTextField(labelWithString: "Safe to clean your keyboard.")
-            subtitleLabel.font = NSFont.systemFont(ofSize: 12, weight: .regular)
+            let headerRow = NSStackView(views: [dot, titleLabel])
+            headerRow.orientation = .horizontal
+            headerRow.alignment = .centerY
+            headerRow.spacing = 8
+
+            let subtitleLabel = NSTextField(wrappingLabelWithString: "Your keys are safely frozen for cleaning.\nClick the button below when you're ready to type again.")
+            subtitleLabel.font = NSFont.systemFont(ofSize: 13, weight: .regular)
             subtitleLabel.textColor = .secondaryLabelColor
+            subtitleLabel.alignment = .center
 
             let unlockButton = NSButton(title: "Unlock Keyboard", target: self, action: #selector(unlockAction))
             unlockButton.bezelStyle = .rounded
+            unlockButton.bezelColor = .systemRed
             unlockButton.controlSize = .large
-            unlockButton.font = NSFont.systemFont(ofSize: 15, weight: .medium)
+            unlockButton.font = NSFont.systemFont(ofSize: 14, weight: .semibold)
             unlockButton.keyEquivalent = ""
             unlockButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 210).isActive = true
-            unlockButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 40).isActive = true
+            unlockButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 36).isActive = true
 
-            stack.addArrangedSubview(titleLabel)
+            stack.addArrangedSubview(headerRow)
             stack.addArrangedSubview(subtitleLabel)
+            stack.setCustomSpacing(14, after: subtitleLabel)
             stack.addArrangedSubview(unlockButton)
 
-            visualEffect.addSubview(stack)
+            cardView.addSubview(stack)
             NSLayoutConstraint.activate([
-                stack.centerXAnchor.constraint(equalTo: visualEffect.centerXAnchor),
-                stack.centerYAnchor.constraint(equalTo: visualEffect.centerYAnchor),
-                stack.leadingAnchor.constraint(greaterThanOrEqualTo: visualEffect.leadingAnchor, constant: 20),
-                stack.trailingAnchor.constraint(lessThanOrEqualTo: visualEffect.trailingAnchor, constant: -20),
+                stack.centerXAnchor.constraint(equalTo: cardView.centerXAnchor),
+                stack.centerYAnchor.constraint(equalTo: cardView.centerYAnchor),
+                stack.leadingAnchor.constraint(greaterThanOrEqualTo: cardView.leadingAnchor, constant: 22),
+                stack.trailingAnchor.constraint(lessThanOrEqualTo: cardView.trailingAnchor, constant: -22),
             ])
 
-            panel.contentView = visualEffect
+            panel.contentView = cardView
             floatingWindow = panel
         }
 
-        floatingWindow?.center()
+        if let panel = floatingWindow, let screen = NSScreen.main ?? NSScreen.screens.first {
+            let visible = screen.visibleFrame
+            let frame = panel.frame
+            let x = visible.midX - (frame.width / 2)
+            let y = visible.maxY - frame.height - 48
+            panel.setFrameOrigin(NSPoint(x: round(x), y: round(y)))
+        } else {
+            floatingWindow?.center()
+        }
+
         floatingWindow?.orderFrontRegardless()
     }
 
