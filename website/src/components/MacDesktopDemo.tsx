@@ -13,6 +13,18 @@ function formatKeyLabel(key: string): string {
   return key.length === 1 ? key.toUpperCase() : key;
 }
 
+function formatMacClock(date: Date): string {
+  return new Intl.DateTimeFormat(undefined, {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  })
+    .format(date)
+    .replace(/,/g, "");
+}
+
 export function MacDesktopDemo() {
   const [isLocked, setIsLocked] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -21,9 +33,7 @@ export function MacDesktopDemo() {
   );
   const [blockedKey, setBlockedKey] = useState<string | null>(null);
   const [pulseTick, setPulseTick] = useState(0);
-  const [clockText, setClockText] = useState(() =>
-    new Date().toLocaleTimeString([], { weekday: "short", hour: "numeric", minute: "2-digit" })
-  );
+  const [clockText, setClockText] = useState(() => formatMacClock(new Date()));
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -31,11 +41,9 @@ export function MacDesktopDemo() {
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const id = window.setInterval(() => {
-      setClockText(
-        new Date().toLocaleTimeString([], { weekday: "short", hour: "numeric", minute: "2-digit" })
-      );
-    }, 30000);
+    const updateClock = () => setClockText(formatMacClock(new Date()));
+    updateClock();
+    const id = window.setInterval(updateClock, 10000);
     return () => window.clearInterval(id);
   }, []);
 
