@@ -8,6 +8,8 @@
 
 A lightweight, single-file native macOS menu bar utility that temporarily freezes keyboard input so you can clean your keyboard without triggering stray keystrokes or shortcuts.
 
+**Website:** https://monowarhusain.github.io/CleanKeys/
+
 ---
 
 ## Why CleanKeys?
