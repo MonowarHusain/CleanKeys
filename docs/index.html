@@ -1,211 +1,477 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CleanKeys — Clean your Mac keyboard without typing gibberish</title>
-  <meta name="description" content="A free, lightweight Mac menu bar app that temporarily freezes your keyboard so you can wipe away dust—without closing tabs or sending accidental messages." />
+  <title>CleanKeys — Freeze your Mac keyboard. Wipe away the dust.</title>
+  <meta name="description" content="A free, offline Mac menu bar app that temporarily locks your keys so you can clean your laptop without triggering shortcuts or typing gibberish. Works on Apple Silicon (M1–M5) & Intel." />
+
+  <!-- OpenGraph & Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://monowarhusain.github.io/CleanKeys/" />
+  <meta property="og:title" content="CleanKeys — Freeze your Mac keyboard. Wipe away the dust." />
+  <meta property="og:description" content="A free, offline Mac menu bar app that temporarily locks your keys so you can clean your laptop without triggering shortcuts or typing gibberish." />
+  <meta property="og:image" content="https://monowarhusain.github.io/CleanKeys/assets/AppIcon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="CleanKeys — Freeze your Mac keyboard. Wipe away the dust." />
+  <meta name="twitter:description" content="A free, offline Mac menu bar app that temporarily locks your keyboard for safe cleaning." />
+  <meta name="twitter:image" content="https://monowarhusain.github.io/CleanKeys/assets/AppIcon.png" />
+
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
+  <!-- Sticky Glass Navbar -->
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="#top" aria-label="CleanKeys home">
         <img src="assets/AppIcon.png" alt="" class="brand-icon" width="28" height="28" />
         <span class="brand-name">CleanKeys</span>
       </a>
+
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#how-it-works">How It Works</a>
+        <a href="#demo">Try Demo</a>
         <a href="#privacy">Privacy</a>
-        <a href="#setup">Setup Guide</a>
-        <a href="https://github.com/MonowarHusain/CleanKeys" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#setup">Install Guide</a>
+        <a href="#faq">FAQ</a>
       </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Toggle color theme"
+          title="Switch light/dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <a
+          href="https://github.com/MonowarHusain/CleanKeys"
+          class="icon-btn"
+          aria-label="CleanKeys on GitHub"
+          title="View source on GitHub"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+
+        <a
+          href="https://github.com/MonowarHusain/CleanKeys/releases"
+          class="btn-nav-download js-download-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Download
+        </a>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="container hero-inner">
-        <img
-          src="assets/AppIcon.png"
-          alt="CleanKeys app icon"
-          class="hero-icon"
-          width="112"
-          height="112"
-        />
-        <h1>Clean your Mac keyboard without typing gibberish.</h1>
-        <p class="hero-subtitle">
-          A free, lightweight Mac utility that temporarily freezes your keyboard so you can wipe away dust—without closing tabs, sending accidental messages, or messing up your work.
-        </p>
-        <div class="hero-actions">
+    <!-- Split Hero Section -->
+    <section id="demo" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="version-pill">
+            <span class="mono js-version-badge">v1.0.0</span>
+            <span class="pill-sep" aria-hidden="true">&bull;</span>
+            <span>Universal &bull; Apple Silicon (M1&ndash;M5) &amp; Intel</span>
+          </div>
+
+          <h1>Freeze your Mac keyboard. Wipe away the dust.</h1>
+
+          <p class="hero-subtitle">
+            A free, offline Mac menu bar app that temporarily locks your keys so you can clean your laptop without triggering shortcuts or typing gibberish.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="https://github.com/MonowarHusain/CleanKeys/releases"
+              class="btn-primary js-download-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Download CleanKeys (.dmg)</span>
+            </a>
+
+            <a
+              href="https://github.com/MonowarHusain/CleanKeys"
+              class="btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Source on GitHub
+            </a>
+          </div>
+
+          <p class="trust-row">
+            <span>Free &amp; Open Source</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>100% Offline</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>Zero Data Collected</span>
+          </p>
+        </div>
+
+        <!-- Interactive Live macOS Simulator -->
+        <div class="hero-demo">
+          <div class="mac-sim" id="mac-sim" data-locked="false">
+            <!-- Mini macOS Menu Bar -->
+            <div class="mac-menubar">
+              <div class="menubar-left">
+                <svg class="apple-mark" viewBox="0 0 170 170" width="12" height="12" fill="currentColor" aria-hidden="true">
+                  <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.05-7.87-9.21-16.95-12.48-27.25-3.27-10.3-4.91-19.99-4.91-29.06 0-10.75 2.71-19.68 8.13-26.81 5.42-7.13 12.23-10.8 20.43-11.02 4.13 0 9.01 1.24 14.66 3.71 5.64 2.47 9.29 3.73 10.96 3.78 1.34 0 5.39-1.49 12.14-4.47 6.75-2.98 12.45-4.24 17.1-3.79 12.66 1.02 22.17 6.02 28.54 14.99-11.33 6.86-16.92 16.47-16.77 28.81.14 9.61 3.63 17.61 10.48 23.98 4.74 4.44 10.37 7.42 16.88 8.95-1.34 4.17-2.85 8.11-4.51 11.79zM119.22 31.01c0 7.51-2.75 14.53-8.24 21.05-6.64 7.76-14.67 12.25-23.38 11.54-.11-.89-.17-1.83-.17-2.81 0-7.21 3.14-14.92 8.75-21.37 2.8-3.21 6.37-5.88 10.7-8.01 4.33-2.12 8.43-3.29 12.29-3.51.04 1.04.05 2.08.05 3.11z"/>
+                </svg>
+                <span class="menubar-app">Finder</span>
+                <span class="menubar-item">File</span>
+                <span class="menubar-item">Edit</span>
+              </div>
+
+              <div class="menubar-right">
+                <!-- CleanKeys Menu Bar Trigger -->
+                <button
+                  type="button"
+                  id="sim-menubar-btn"
+                  class="menubar-cleankeys"
+                  aria-expanded="false"
+                  aria-controls="sim-menu-dropdown"
+                >
+                  <svg class="mb-icon-unlocked" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="6" width="20" height="12" rx="2"/>
+                    <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>
+                  </svg>
+                  <svg class="mb-icon-locked" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+                    <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Z"/>
+                  </svg>
+                  <span class="mb-locked-label">LOCKED</span>
+                </button>
+
+                <!-- System Wi-Fi / Battery / Clock -->
+                <svg class="sys-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                  <circle cx="12" cy="20" r="1" fill="currentColor"/>
+                </svg>
+                <svg class="sys-icon" viewBox="0 0 26 14" width="18" height="11" fill="none" aria-hidden="true">
+                  <rect x="1" y="2" width="20" height="10" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
+                  <rect x="3" y="4" width="14" height="6" rx="1" fill="currentColor"/>
+                  <path d="M22.5 5.2v3.6a1.4 1.4 0 0 0 0-3.6z" fill="currentColor"/>
+                </svg>
+                <span class="menubar-clock">Tue 2:10 PM</span>
+              </div>
+            </div>
+
+            <!-- Desktop Canvas -->
+            <div class="mac-desktop">
+              <!-- Realistic Menu Dropdown (Interactive) -->
+              <div class="mac-dropdown" id="sim-menu-dropdown" role="menu" aria-label="CleanKeys menu">
+                <div class="dropdown-status" id="sim-dropdown-status">
+                  <span class="status-dot"></span>
+                  <span id="sim-dropdown-status-text">Keyboard Unlocked</span>
+                </div>
+                <div class="dropdown-divider"></div>
+                <button type="button" class="dropdown-action" id="sim-menu-toggle-btn" role="menuitem">
+                  Lock Keyboard
+                </button>
+                <div class="dropdown-divider"></div>
+                <div class="dropdown-disabled">Quit</div>
+              </div>
+
+              <!-- Floating "Click to Unlock" Card (Appears when locked) -->
+              <div class="floating-card" id="sim-floating-card" aria-hidden="true">
+                <div class="floating-header">
+                  <span class="floating-red-dot" aria-hidden="true"></span>
+                  <strong>Keyboard Locked</strong>
+                </div>
+                <p class="floating-copy">
+                  Your keys are safely frozen for cleaning.<br />
+                  Click the button below when you're ready to type again.
+                </p>
+                <button type="button" class="floating-unlock-btn" id="sim-floating-unlock-btn">
+                  Unlock Keyboard
+                </button>
+              </div>
+
+              <!-- Quick Demo Trigger Bar (Always easy to discover) -->
+              <div class="sim-controls">
+                <button type="button" class="sim-toggle-pill" id="sim-quick-toggle">
+                  Lock Keyboard
+                </button>
+                <span class="sim-hint" id="sim-state-hint">Interactive preview &mdash; click Lock to test</span>
+              </div>
+
+              <!-- Interactive Typing Sandbox -->
+              <div class="sandbox-box" id="sim-sandbox">
+                <div class="sandbox-header">
+                  <label for="sim-typing-input">Try typing here while locked</label>
+                  <span class="sandbox-feedback" id="sim-feedback" aria-live="polite">Ready to type</span>
+                </div>
+                <input
+                  type="text"
+                  id="sim-typing-input"
+                  class="sandbox-input"
+                  placeholder="Type anything here to test..."
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Feature Grid -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built for Everyday Mac Users</h2>
+          <p>Thoughtful details that stay out of your way until you need to clean.</p>
+        </div>
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="3"/>
+                <line x1="3" y1="9" x2="21" y2="9"/>
+                <circle cx="17" cy="6.5" r="0.8" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>Menu Bar Native</h3>
+            <p>Lives quietly in your top menu bar&mdash;never clutters your Dock or steals window focus.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon bento-icon-red" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="9" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+            </div>
+            <h3>Unmistakable Lock State</h3>
+            <p>Turns red in the menu bar with a <strong>LOCKED</strong> badge and shows a floating Unlock button so you never wonder why keys stopped working.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 3l14 9-6.5 1.8L10 20 5 3z"/>
+              </svg>
+            </div>
+            <h3>Trackpad Stays Active</h3>
+            <p>Your mouse and trackpad keep working normally so you can scroll, switch windows, and never get locked out.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                <rect x="9" y="9" width="6" height="6"/>
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+              </svg>
+            </div>
+            <h3>Universal Mac Support</h3>
+            <p>One single download runs natively on both Apple Silicon (M1&ndash;M5) and Intel Macs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Trust Matrix -->
+    <section id="privacy" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Privacy &amp; Trust Matrix</h2>
+          <p>CleanKeys only asks for permission to block keys—nothing more.</p>
+        </div>
+
+        <div class="matrix-card">
+          <div class="matrix-col">
+            <div class="matrix-col-header matrix-good">
+              <span class="matrix-badge good">What CleanKeys Does</span>
+            </div>
+            <ul class="matrix-list">
+              <li>
+                <span class="check-icon" aria-hidden="true">&#10003;</span>
+                <span>Runs 100% offline on your Mac</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">&#10003;</span>
+                <span>Drops keystrokes only while you actively click Lock</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">&#10003;</span>
+                <span>Publishes every line of code publicly on GitHub</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">&#10003;</span>
+                <span>Provides a SHA-256 checksum for every release</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="matrix-col">
+            <div class="matrix-col-header matrix-never">
+              <span class="matrix-badge never">What CleanKeys Never Does</span>
+            </div>
+            <ul class="matrix-list">
+              <li>
+                <span class="cross-icon" aria-hidden="true">&times;</span>
+                <span>Never connects to the internet or phones home</span>
+              </li>
+              <li>
+                <span class="cross-icon" aria-hidden="true">&times;</span>
+                <span>Never reads, logs, or stores what you type</span>
+              </li>
+              <li>
+                <span class="cross-icon" aria-hidden="true">&times;</span>
+                <span>Never requires an account, subscription, or license key</span>
+              </li>
+              <li>
+                <span class="cross-icon" aria-hidden="true">&times;</span>
+                <span>Never runs hidden background trackers</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="matrix-actions">
           <a
-            href="https://github.com/MonowarHusain/CleanKeys/releases"
-            class="btn-primary"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Download for macOS
-          </a>
-          <a
-            href="https://github.com/MonowarHusain/CleanKeys"
+            href="https://github.com/MonowarHusain/CleanKeys/blob/main/SECURITY.md"
             class="btn-secondary"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Read the Source Code
+            Read Our Security Guarantee (<code>SECURITY.md</code>)
+          </a>
+          <a
+            href="https://github.com/MonowarHusain/CleanKeys/blob/main/main.swift#L191-L236"
+            class="btn-secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Inspect the Event Blocker Code
           </a>
         </div>
-        <p class="trust-strip">
-          100% Free &bull; Works on all Macs (Apple Silicon M1&ndash;M5 &amp; Intel) &bull; Works Completely Offline &bull; Open Source
-        </p>
       </div>
     </section>
 
-    <section id="how-it-works" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>How It Works</h2>
-          <p>Three simple steps—no settings to configure and no extra clutter.</p>
-        </div>
-        <div class="grid-3">
-          <article class="card step-card">
-            <span class="step-badge" aria-hidden="true">1</span>
-            <h3>Click to Lock</h3>
-            <p>Click the CleanKeys icon in your top menu bar and press <strong>Lock Keyboard</strong>.</p>
-          </article>
-          <article class="card step-card">
-            <span class="step-badge" aria-hidden="true">2</span>
-            <h3>Wipe Safely</h3>
-            <p>Clean your keys with a cloth or brush. Your trackpad stays active so you are always in control.</p>
-          </article>
-          <article class="card step-card">
-            <span class="step-badge" aria-hidden="true">3</span>
-            <h3>Click to Unlock</h3>
-            <p>Click <strong>Unlock Keyboard</strong> in the menu bar or on the floating screen button when you're done, and your keyboard works instantly.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="privacy" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <h2>Our Privacy Promise</h2>
-          <p>Built for trust from the first line of code.</p>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-            </div>
-            <h3>Works 100% Offline</h3>
-            <p>CleanKeys never connects to the internet. There are no accounts, no analytics, and no tracking.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
-            </div>
-            <h3>Never Reads What You Type</h3>
-            <p>When locked, CleanKeys doesn't record or inspect your keystrokes—it simply tells macOS to ignore them until you unlock.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6"/>
-                <polyline points="8 6 2 12 8 18"/>
-              </svg>
-            </div>
-            <h3>Open for Anyone to Verify</h3>
-            <p>
-              Every line of code is public on GitHub. You don't have to take our word for it—any developer can inspect the code in 2 minutes.
-            </p>
-            <p class="card-links">
-              <a href="https://github.com/MonowarHusain/CleanKeys/blob/main/main.swift#L123-L168" target="_blank" rel="noopener noreferrer">Inspect keyboard filter code</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="https://github.com/MonowarHusain/CleanKeys/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Read SECURITY.md</a>
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
+    <!-- Visual 3-Step Install & Setup Guide -->
     <section id="setup" class="section">
-      <div class="container container-narrow">
-        <div class="callout" style="margin-bottom: 24px;">
-          <div class="callout-header">
-            <span class="callout-kicker">First-Time Open</span>
-            <h2>Opening CleanKeys for the First Time</h2>
-          </div>
-          <p class="callout-lead">
-            Because CleanKeys is a free, independent open-source app not distributed through the Mac App Store, macOS may show a standard warning the very first time you open it. This is normal for free Mac apps—here is how to open it safely in seconds:
-          </p>
-          <ol class="checklist">
-            <li>
-              <span class="check-num">1</span>
-              <span>Drag <strong>CleanKeys</strong> into your <strong>Applications</strong> folder, then try opening it once. If macOS says it can't verify the developer, click <strong>Done</strong> or <strong>OK</strong>.</span>
-            </li>
-            <li>
-              <span class="check-num">2</span>
-              <span>Open <strong>System Settings</strong> &rarr; <strong>Privacy &amp; Security</strong>, scroll down to the <strong>Security</strong> section, and click <strong>Open Anyway</strong> next to CleanKeys.</span>
-            </li>
-            <li>
-              <span class="check-num">3</span>
-              <span>Click <strong>Open</strong> to confirm. Your Mac remembers your choice, so CleanKeys will open normally every time after that.</span>
-            </li>
-          </ol>
+      <div class="container">
+        <div class="section-header">
+          <h2>Install &amp; Setup in Under a Minute</h2>
+          <p>Three calm, one-time steps so macOS trusts CleanKeys.</p>
         </div>
 
-        <div class="callout">
-          <div class="callout-header">
-            <span class="callout-kicker">One-Time Setup</span>
-            <h2>Why Does My Mac Ask for “Accessibility” Permission?</h2>
-          </div>
-          <p class="callout-lead">
-            Apple protects your Mac by blocking apps from controlling your keyboard unless you say it's okay. Because CleanKeys needs to pause your keys while you wipe them, macOS will ask you to allow <strong>Accessibility</strong> access once during setup.
-          </p>
-          <ol class="checklist">
-            <li>
-              <span class="check-num">1</span>
-              <span>Open <strong>System Settings</strong> &rarr; <strong>Privacy &amp; Security</strong> &rarr; <strong>Accessibility</strong>.</span>
-            </li>
-            <li>
-              <span class="check-num">2</span>
-              <span>Turn the switch <strong>ON</strong> next to <strong>CleanKeys</strong>.</span>
-            </li>
-            <li>
-              <span class="check-num">3</span>
-              <span>You're all set—CleanKeys only uses this permission while you actively lock your keyboard.</span>
-            </li>
-          </ol>
+        <div class="setup-grid">
+          <!-- Step 1 -->
+          <article class="setup-card">
+            <div class="setup-visual" aria-hidden="true">
+              <div class="mini-dmg">
+                <div class="mini-app-tile">
+                  <img src="assets/AppIcon.png" alt="" width="30" height="30" />
+                </div>
+                <span class="mini-arrow">&rarr;</span>
+                <div class="mini-folder-tile">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="setup-step-tag">Step 1</div>
+            <h3>Drag to Applications</h3>
+            <p>Open <code>CleanKeys-Universal.dmg</code> and drag CleanKeys into your <strong>Applications</strong> folder.</p>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="setup-card">
+            <div class="setup-visual" aria-hidden="true">
+              <div class="mini-dialog">
+                <div class="mini-dialog-row">
+                  <span class="mini-shield"></span>
+                  <span class="mini-line"></span>
+                </div>
+                <div class="mini-dialog-actions">
+                  <span class="mini-pill-btn">Done</span>
+                  <span class="mini-pill-btn active">Open Anyway</span>
+                </div>
+              </div>
+            </div>
+            <div class="setup-step-tag">Step 2</div>
+            <h3>First-Time Open (Apple Gatekeeper)</h3>
+            <p>Because CleanKeys is free and independent, macOS asks once to confirm: Open &rarr; Click <strong>Done</strong> &rarr; <strong>System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway</strong>.</p>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="setup-card">
+            <div class="setup-visual" aria-hidden="true">
+              <div class="mini-toggle-row">
+                <img src="assets/AppIcon.png" alt="" width="20" height="20" class="mini-toggle-icon" />
+                <span class="mini-toggle-label">CleanKeys</span>
+                <span class="mini-switch"><span class="mini-switch-knob"></span></span>
+              </div>
+            </div>
+            <div class="setup-step-tag">Step 3</div>
+            <h3>Allow Accessibility Once</h3>
+            <p>Apple requires this permission so an app can pause your keys while cleaning: <strong>System Settings &rarr; Privacy &amp; Security &rarr; Accessibility &rarr; Toggle CleanKeys ON</strong>.</p>
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- Accordion FAQ -->
     <section id="faq" class="section section-alt">
       <div class="container container-narrow">
         <div class="section-header">
-          <h2>Honest FAQ</h2>
-          <p>Plain answers about how CleanKeys behaves on your Mac.</p>
+          <h2>Frequently Asked Questions</h2>
+          <p>Honest answers in plain English.</p>
         </div>
-        <div class="faq-list">
-          <article class="faq-item">
-            <h3>Does it lock the Power / Touch ID button?</h3>
-            <p>No. Apple does not allow any app to disable the physical Power/Touch ID button, so just avoid pressing that top-right key while wiping.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Can I get permanently locked out?</h3>
-            <p>No. Your mouse and trackpad keep working so you can always click Unlock (either on the floating screen button or in the top menu bar), and quitting the app immediately restores your keyboard.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Is it really free?</h3>
-            <p>Yes, free forever and open source under the MIT License.</p>
-          </article>
+
+        <div class="faq-accordion">
+          <details class="faq-item" open>
+            <summary>Does it lock the Power / Touch ID button?</summary>
+            <p>No. Apple does not allow any user-space app to disable the physical Power / Touch ID button at the top-right corner of your keyboard, so simply avoid pressing it firmly while wiping.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I accidentally lock myself out of my Mac?</summary>
+            <p>No. Your trackpad and mouse stay completely active, a bright floating <strong>Unlock Keyboard</strong> button stays visible on your screen, and quitting CleanKeys from the menu bar immediately restores your keyboard.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why does macOS say “Apple could not verify CleanKeys”?</summary>
+            <p>Apple shows that message for free, independent apps downloaded outside the Mac App Store without a paid Apple Developer subscription. Following Step 2 above (<em>Privacy &amp; Security &rarr; Open Anyway</em>) tells macOS you trust it once.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I uninstall it completely?</summary>
+            <p>Quit CleanKeys from the menu bar and drag <strong>CleanKeys.app</strong> from your Applications folder to the Trash. There are no background daemons or helper services left behind.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is it really free forever?</summary>
+            <p>Yes. CleanKeys is 100% free and open source under the MIT License—with no subscriptions, trials, or paid upgrades.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -213,13 +479,19 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-meta">Built by Monowar Husain &bull; MIT License</p>
+      <p class="footer-meta">CleanKeys &bull; Open Source under MIT License &bull; Built by Monowar Husain</p>
       <div class="footer-links">
-        <a href="https://github.com/MonowarHusain/CleanKeys" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-        <a href="https://github.com/MonowarHusain/CleanKeys/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>
-        <a href="https://github.com/MonowarHusain/CleanKeys/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a>
+        <a href="https://github.com/MonowarHusain/CleanKeys/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/MonowarHusain/CleanKeys" target="_blank" rel="noopener noreferrer">Source Code</a>
+        <a href="https://github.com/MonowarHusain/CleanKeys/blob/main/SECURITY.md" target="_blank"
+          rel="noopener noreferrer">SECURITY.md</a>
+        <a href="https://github.com/MonowarHusain/CleanKeys/issues" target="_blank" rel="noopener noreferrer">Report an
+          Issue</a>
       </div>
     </div>
   </footer>
+
+  <script src="app.js" defer></script>
 </body>
+
 </html>
